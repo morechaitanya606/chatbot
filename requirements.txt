@@ -4,16 +4,23 @@ python-dotenv==1.0.0
 gunicorn==20.1.0
 PyPDF2==3.0.1
 beautifulsoup4==4.12.2
-requests==2.31.0
+requests>=2.32.5
 selenium==4.10.0
 webdriver-manager==3.8.6
 pdfplumber==0.9.0
 
 # Open-source model dependencies
-transformers==4.30.2
+transformers>=4.45.0
 torch>=2.2.0
-sentence-transformers==2.2.2
-ctransformers==0.2.24
-huggingface-hub==0.16.4
-faiss-cpu==1.7.4
-spacy==3.6.1
+sentence-transformers>=3.0.0
+ctransformers>=0.2.27
+huggingface-hub>=0.24.0
+faiss-cpu>=1.13.2
+spacy>=3.8.0
+
+# LangChain dependencies
+langchain>=0.1.0
+langchain-community>=0.1.0
+langchain-huggingface>=0.0.1
+langchain-together>=0.1.0
+streamlit>=1.28.0
