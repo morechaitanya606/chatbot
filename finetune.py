@@ -23,13 +23,17 @@ except Exception as e:
 
 
 # Ensure correct API key is used for Together model
-api_key = "c6dbda072f7e3f248d8e4d5e76a0eaaf63567cde87aa107bd1e3c9c88a84e55c"  # Replace with the correct API key
+api_key = os.environ.get("TOGETHER_API_KEY", "").strip()
 
 # Fix PyTorch issues on some systems
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 
 # Streamlit page config
 st.set_page_config(page_title="VAKEELGPT", layout="centered")
+
+if not api_key:
+    st.error("Set the TOGETHER_API_KEY environment variable to use VakeelGPT.")
+    st.stop()
 
 # Display banner
 col1, col2, col3 = st.columns([1, 30, 1])
