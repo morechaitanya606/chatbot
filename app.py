@@ -21,7 +21,7 @@ except Exception as e:
     print(f"Error loading BNS integration: {e}")
 
 # API key for Together API
-together_api_key = "c6dbda072f7e3f248d8e4d5e76a0eaaf63567cde87aa107bd1e3c9c88a84e55c"  # Together API key
+together_api_key = os.environ.get("TOGETHER_API_KEY", "").strip()
 
 # Available models
 MODELS = {
@@ -50,6 +50,10 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="collapsed"
 )
+
+if not together_api_key:
+    st.error("Set the TOGETHER_API_KEY environment variable to use VakeelGPT.")
+    st.stop()
 
 # Initialize session state variables
 if "selected_model" not in st.session_state:
